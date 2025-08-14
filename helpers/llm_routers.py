@@ -27,7 +27,6 @@ class ChatGitHubRouter(ChatOpenAI):
         )
 
 
-
 class ChatOpenRouter(ChatOpenAI):
     openai_api_key: Optional[SecretStr] = Field(
         alias="api_key",
@@ -45,4 +44,3 @@ class ChatOpenRouter(ChatOpenAI):
             openai_api_key=openai_api_key,
             **kwargs
         )
-

@@ -4,14 +4,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 def scrape_linkedin_profile(linkedin_url: str, mock: bool = False):
     """
     Scrape LinkedIn profile data from the given URL.
-    
+
     Args:
         linkedin_url (str): The LinkedIn profile URL to scrape.
         mock (bool): If True, return mock data instead of scraping.
-    
+
     """
     try:
         if mock:
@@ -21,9 +22,8 @@ def scrape_linkedin_profile(linkedin_url: str, mock: bool = False):
         else:
             api_endpoint = "https://api.scrapin.io/v1/enrichment/profile"
             params = {
-                "apikey":  os.environ["SCRAPIN_API_KEY"],
-                "linkedInUrl": linkedin_url
-
+                "apikey": os.environ["SCRAPIN_API_KEY"],
+                "linkedInUrl": linkedin_url,
             }
             response = requests.get(api_endpoint, params=params, timeout=10)
 
@@ -32,14 +32,15 @@ def scrape_linkedin_profile(linkedin_url: str, mock: bool = False):
 
         person_data = raw_data.get("person")
         if not person_data:
-                print("No 'person' data found in response.")
-                return {}
+            print("No 'person' data found in response.")
+            return {}
 
-            # Clean and filter data
+        # Clean and filter data
         cleaned_data = {
-                k: v for k, v in person_data.items()
-                if v not in ([], "", None) and k not in ["certifications"]
-            }
+            k: v
+            for k, v in person_data.items()
+            if v not in ([], "", None) and k not in ["certifications"]
+        }
         return cleaned_data
 
     except requests.RequestException as e:
@@ -51,5 +52,5 @@ def scrape_linkedin_profile(linkedin_url: str, mock: bool = False):
     except KeyError as e:
         print(f"Missing expected key: {e}")
         raise Exception()
-    
+
     return {}
